@@ -11,7 +11,7 @@
     <PackageVersion Include="Grpc.AspNetCore.Server.Reflection" Version="2.85.0" />
     <PackageVersion Include="Grpc.Core.Api" Version="2.85.0" />
     <PackageVersion Include="Grpc.Tools" Version="2.85.0" />
-    <PackageVersion Include="KubernetesClient" Version="21.0.8" />
+    <PackageVersion Include="KubernetesClient" Version="21.0.41" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.Certificate" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Azure.DurableTask.AzureStorage" Version="2.11.3" />
     <PackageVersion Include="Microsoft.Azure.Functions.Worker" Version="2.52.0" />
