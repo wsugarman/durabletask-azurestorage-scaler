@@ -1,5 +1,5 @@
 #See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
-FROM mcr.microsoft.com/dotnet/sdk:11.0.100-azurelinux4.0@sha256:582366889908e2ba9c3276cc4afd7733a8ddd89c9f3267eeae80dd5271c90171 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101-azurelinux4.0@sha256:1d507183ed5ad70da669a4b273e15585d4c2ed7f4b0a4d41f205086fc77055f7 AS build
 ARG BUILD_CONFIGURATION=Release
 COPY [".editorconfig", ".globalconfig", "Directory.Build.props", "Directory.Packages.props", "global.json", "NuGet.config", "/example/"]
 COPY ["./tests/Keda.Scaler.Functions.Worker.DurableTask.Examples/", "/example/src/"]
@@ -11,7 +11,7 @@ FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
 RUN dotnet publish "Keda.Scaler.Functions.Worker.DurableTask.Examples.csproj" -c $BUILD_CONFIGURATION -warnaserror -o /app/publish /p:UseAppHost=false
 
-FROM mcr.microsoft.com/azure-functions/dotnet-isolated:4-dotnet-isolated11.0-azurelinux3@sha256:043781901c42fd53c4d484bec05cc14c852970df79c185ef192a9e1d89f5383f AS runtime
+FROM mcr.microsoft.com/azure-functions/dotnet-isolated:4-dotnet-isolated11.0-azurelinux3@sha256:466f148e0a301290d515349365d2a84f8e9b40bfcf2fd89decb70dd82ecb9356 AS runtime
 RUN chown -R $APP_UID /azure-functions-host
 ENV ASPNETCORE_URLS=http://+:8080 \
     AzureFunctionsJobHost__FileWatchingEnabled=false \
