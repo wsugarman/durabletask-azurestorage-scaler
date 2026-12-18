@@ -3,7 +3,7 @@ ARG COPY=false
 # See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
 # The SDK stage always runs on the build machine's native platform. The framework-dependent output is
 # architecture-agnostic, so it can be shared across every target platform.
-FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0.101-azurelinux4.0@sha256:1d507183ed5ad70da669a4b273e15585d4c2ed7f4b0a4d41f205086fc77055f7 AS build
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:11.0.101-azurelinux4.0@sha256:92f592b8b930e2607e1b70176cabaa9c68c9b44f28a1c02fa0c12b5985c6c817 AS build
 ARG BUILD_CONFIGURATION=Release
 ARG CONTINUOUS_INTEGRATION_BUILD=false
 ARG ASSEMBLY_VERSION=1.0.0
@@ -41,7 +41,7 @@ COPY ${PUBLISH_DIRECTORY} /app
 
 FROM publish-copy-${COPY} AS publish-app
 
-FROM mcr.microsoft.com/dotnet/aspnet:11.0.1-azurelinux4.0-distroless@sha256:ed23f351b70ff7ffa51480be5b797aba098ea048c742077433b0fc9813e7f21f AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0.1-azurelinux4.0-distroless@sha256:9347326b855e0a767a08c0a06796878ca393f06a4dd14727a918b547e89a47e5 AS runtime
 ENV ASPNETCORE_URLS=http://+:8080 \
     DOTNET_EnableDiagnostics=0 \
     DOTNET_USE_POLLING_FILE_WATCHER=true
