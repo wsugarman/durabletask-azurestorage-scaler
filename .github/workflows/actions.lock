@@ -20,7 +20,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'azure/artifact-signing-action@v2.0.0'
         - 'azure/login@v3.1.0'
-        - 'codecov/codecov-action@v7.1.1'
+        - 'codecov/codecov-action@v7.2.0'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/metadata-action@v6.2.0'
         - 'docker/setup-buildx-action@v4.4.1'
@@ -31,7 +31,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'azure/artifact-signing-action@v2.0.0'
         - 'azure/login@v3.1.0'
-        - 'codecov/codecov-action@v7.1.1'
+        - 'codecov/codecov-action@v7.2.0'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/metadata-action@v6.2.0'
         - 'docker/setup-buildx-action@v4.4.1'
@@ -88,9 +88,9 @@ dependencies:
         commit: 'sha1-a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
         owner_id: 6844498
         repo_id: 210798615
-    'codecov/codecov-action@v7.1.1':
-        ref: 'v7.1.1'
-        commit: 'sha1-303a32d7a59b442fa8d48b6a1cc6825c09c847a5'
+    'codecov/codecov-action@v7.2.0':
+        ref: 'v7.2.0'
+        commit: 'sha1-84b928902c8a96b3233d9019a0c1384c2a593d32'
         owner_id: 8226205
         repo_id: 200299178
         uses:
